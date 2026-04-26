@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mikaela — Scholarship Strategy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=Inconsolata:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --stone:    #F2EDE4;
+  --stone-md: #E6DED1;
+  --stone-dk: #C8BDAA;
+  --forest:   #1B3A2E;
+  --forest-md:#2A5441;
+  --forest-lt:#3D7A5E;
+  --rust:     #B5541A;
+  --rust-lt:  #D4693A;
+  --ink:      #1C1C1C;
+  --ink-mid:  #3D3D3D;
+  --ink-soft: #6B6560;
+  --white:    #FDFAF6;
+  --card:     #FFFFFF;
+  --border:   #DDD6C8;
+
+  --p-xh-bg: #FEF2F0; --p-xh-tx: #8B1A0A; --p-xh-bd: #F5B8A8;
+  --p-hi-bg: #FFF7ED; --p-hi-tx: #92400E; --p-hi-bd: #FCD19C;
+  --p-md-bg: #EEF7F2; --p-md-tx: #1B5E3A; --p-md-bd: #A8D8BE;
+  --p-lo-bg: #F3F4F6; --p-lo-tx: #4B5563; --p-lo-bd: #D1D5DB;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--stone);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ─── SIDEBAR ─── */
+aside {
+  width: 256px;
+  min-width: 256px;
+  background: var(--forest);
+  min-height: 100vh;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-header {
+  padding: 36px 26px 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.sidebar-header .eyebrow {
+  font-size: 0.67rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.sidebar-header h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  color: #FDFAF6;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.sidebar-header h2 em {
+  color: #C9A96E;
+  font-style: italic;
+}
+
+.sidebar-header .sub {
+  margin-top: 10px;
+  font-size: 0.77rem;
+  color: rgba(255,255,255,0.35);
+  line-height: 1.5;
+}
+
+.sidebar-pills {
+  padding: 14px 26px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.s-pill {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.11);
+  color: rgba(255,255,255,0.55);
+  padding: 3px 9px;
+  border-radius: 3px;
+  font-size: 0.69rem;
+  font-weight: 500;
+}
+
+.s-pill.gold {
+  background: rgba(201,169,110,0.18);
+  border-color: rgba(201,169,110,0.38);
+  color: #C9A96E;
+}
+
+nav {
+  flex: 1;
+  padding: 18px 0;
+  overflow-y: auto;
+}
+
+.nav-section-label {
+  font-size: 0.63rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.22);
+  padding: 10px 26px 5px;
+  font-weight: 500;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 26px;
+  cursor: pointer;
+  transition: background 0.15s;
+  position: relative;
+  color: rgba(255,255,255,0.48);
+  font-size: 0.87rem;
+  font-weight: 400;
+  user-select: none;
+}
+
+.nav-item:hover { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.78); }
+
+.nav-item.active {
+  background: rgba(255,255,255,0.08);
+  color: #FDFAF6;
+  font-weight: 500;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 6px; bottom: 6px;
+  width: 3px;
+  background: #C9A96E;
+  border-radius: 0 2px 2px 0;
+}
+
+.nav-icon { font-size: 0.95rem; width: 18px; text-align: center; flex-shrink: 0; }
+
+.sidebar-footer {
+  padding: 18px 26px;
+  border-top: 1px solid rgba(255,255,255,0.07);
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.18);
+  line-height: 1.5;
+}
+
+/* ─── MAIN ─── */
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 50px 54px 80px;
+}
+
+.section { display: none; animation: fadeIn 0.22s ease; }
+.section.active { display: block; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ─── PAGE HEADER ─── */
+.page-header {
+  margin-bottom: 36px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header .eyebrow {
+  font-size: 0.69rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rust);
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.page-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.3rem;
+  color: var(--forest);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: var(--ink-soft);
+  font-size: 0.91rem;
+  max-width: 580px;
+  line-height: 1.6;
+}
+
+/* ─── PRIORITY BADGES ─── */
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.025em;
+  white-space: nowrap;
+  border: 1px solid;
+}
+
+.priority::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+.p-xh { background: var(--p-xh-bg); color: var(--p-xh-tx); border-color: var(--p-xh-bd); }
+.p-hi { background: var(--p-hi-bg); color: var(--p-hi-tx); border-color: var(--p-hi-bd); }
+.p-md { background: var(--p-md-bg); color: var(--p-md-tx); border-color: var(--p-md-bd); }
+.p-lo { background: var(--p-lo-bg); color: var(--p-lo-tx); border-color: var(--p-lo-bd); }
+
+/* ─── CARDS ─── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 26px 30px;
+}
+
+.card-label {
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 14px;
+}
+
+/* ─── PROFILE ─── */
+.research-resolved {
+  background: var(--forest);
+  border-radius: 10px;
+  padding: 26px 30px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.research-resolved::after {
+  content: '✓';
+  position: absolute;
+  right: 28px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 5rem;
+  color: rgba(255,255,255,0.04);
+  font-weight: 700;
+}
+
+.research-resolved .rr-tag {
+  display: inline-block;
+  background: rgba(201,169,110,0.2);
+  border: 1px solid rgba(201,169,110,0.38);
+  color: #C9A96E;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 3px;
+  margin-bottom: 12px;
+}
+
+.research-resolved h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  color: #FDFAF6;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.research-resolved p {
+  color: rgba(255,255,255,0.66);
+  font-size: 0.87rem;
+  line-height: 1.65;
+  max-width: 660px;
+}
+
+.research-resolved .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.chip {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.52);
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 0.73rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.profile-list { list-style: none; }
+
+.profile-list li {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--stone-md);
+  font-size: 0.87rem;
+  color: var(--ink-mid);
+  align-items: flex-start;
+  line-height: 1.5;
+}
+
+.profile-list li:last-child { border-bottom: none; }
+.profile-list li .dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--rust);
+  margin-top: 8px;
+  flex-shrink: 0;
+}
+
+.tag-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.t-green {
+  background: var(--p-md-bg);
+  border: 1px solid var(--p-md-bd);
+  color: var(--p-md-tx);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+.t-amber {
+  background: var(--p-hi-bg);
+  border: 1px solid var(--p-hi-bd);
+  color: var(--p-hi-tx);
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 4px;
+}
+
+/* ─── YEAR DIVIDERS ─── */
+.year-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 34px 0 16px;
+}
+
+.year-divider:first-child { margin-top: 0; }
+
+.year-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--forest);
+  white-space: nowrap;
+}
+
+.year-rule { flex: 1; height: 1px; background: var(--border); }
+
+.year-count {
+  font-size: 0.7rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  font-family: 'Inconsolata', monospace;
+}
+
+/* ─── SCHOLARSHIP CARDS ─── */
+.sch-list { display: flex; flex-direction: column; gap: 9px; }
+
+.sch-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  gap: 14px;
+  align-items: start;
+  transition: box-shadow 0.15s;
+}
+
+.sch-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+
+.sch-rank {
+  font-family: 'Inconsolata', monospace;
+  font-size: 0.8rem;
+  color: var(--stone-dk);
+  font-weight: 500;
+  padding-top: 2px;
+}
+
+.sch-rank.medal { font-size: 1.05rem; }
+
+.sch-name {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--forest);
+  margin-bottom: 2px;
+}
+
+.sch-meta {
+  font-size: 0.77rem;
+  color: var(--ink-soft);
+  margin-bottom: 7px;
+}
+
+.sch-why {
+  font-size: 0.83rem;
+  color: var(--ink-mid);
+  line-height: 1.55;
+}
+
+.sch-why em { color: var(--rust); font-style: normal; font-weight: 500; }
+
+.sch-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 8px;
+}
+
+.sch-tag {
+  background: var(--stone);
+  border: 1px solid var(--stone-md);
+  color: var(--ink-soft);
+  font-size: 0.69rem;
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+
+.sch-right {
+  padding-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ─── RESEARCH IMPACT ─── */
+.mentor-block {
+  background: var(--forest);
+  border-radius: 10px;
+  padding: 28px 30px;
+  margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 22px;
+  align-items: start;
+}
+
+.mentor-block .eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.mentor-block h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  color: #FDFAF6;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.mentor-block .role {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.42);
+  margin-bottom: 13px;
+}
+
+.mentor-block p {
+  font-size: 0.86rem;
+  color: rgba(255,255,255,0.68);
+  line-height: 1.65;
+}
+
+.mentor-stats { display: flex; flex-direction: column; gap: 9px; }
+
+.mentor-stat {
+  background: rgba(201,169,110,0.11);
+  border: 1px solid rgba(201,169,110,0.26);
+  border-radius: 7px;
+  padding: 13px 16px;
+  text-align: center;
+  min-width: 112px;
+}
+
+.mentor-stat .big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  color: #C9A96E;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+
+.mentor-stat .sm {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.impact-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.impact-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 20px 22px;
+}
+
+.impact-card h4 {
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--forest);
+  margin-bottom: 13px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--stone-md);
+}
+
+.impact-item {
+  display: flex;
+  gap: 9px;
+  padding: 7px 0;
+  font-size: 0.83rem;
+  border-bottom: 1px solid var(--stone-md);
+  align-items: flex-start;
+  line-height: 1.5;
+  color: var(--ink-mid);
+}
+
+.impact-item:last-child { border-bottom: none; }
+.impact-up   { color: #2d6a4f; font-size: 0.82rem; flex-shrink: 0; margin-top: 2px; }
+.impact-warn { color: var(--rust); font-size: 0.82rem; flex-shrink: 0; margin-top: 2px; }
+
+.change-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.change-item {
+  background: var(--stone);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px;
+  text-align: center;
+}
+
+.change-item .ico { font-size: 1.5rem; margin-bottom: 7px; }
+.change-item h5 { font-weight: 600; font-size: 0.85rem; color: var(--forest); margin-bottom: 5px; }
+.change-item p  { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.5; }
+
+/* ─── ACTION PLAN ─── */
+.callout {
+  border-radius: 6px;
+  padding: 13px 17px;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  border: 1px solid;
+  border-left-width: 3px;
+}
+
+.callout-warn {
+  background: var(--p-hi-bg);
+  border-color: var(--p-hi-bd);
+  border-left-color: var(--rust);
+  color: #78350f;
+}
+
+.callout-info {
+  background: #EEF5FF;
+  border-color: #BFD5FA;
+  border-left-color: #3B82F6;
+  color: #1e3a6e;
+}
+
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+.action-col-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  color: var(--forest);
+  font-weight: 700;
+  margin-bottom: 14px;
+  padding-bottom: 9px;
+  border-bottom: 2px solid var(--forest);
+}
+
+.action-item {
+  display: flex;
+  gap: 11px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--stone-md);
+  align-items: flex-start;
+}
+
+.action-item:last-child { border-bottom: none; }
+
+.action-num {
+  width: 25px; height: 25px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #C9A96E;
+  font-family: 'Inconsolata', monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.action-text strong {
+  display: block;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 3px;
+}
+
+.action-text span {
+  font-size: 0.81rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+}
+
+.urgency {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 5px;
+  letter-spacing: 0.03em;
+  border: 1px solid;
+}
+
+.u-now  { background: var(--p-xh-bg); color: var(--p-xh-tx); border-color: var(--p-xh-bd); }
+.u-aug  { background: var(--p-hi-bg); color: var(--p-hi-tx); border-color: var(--p-hi-bd); }
+.u-fall { background: var(--p-md-bg); color: var(--p-md-tx); border-color: var(--p-md-bd); }
+
+/* ─── NARRATIVE ─── */
+.narrative-body {
+  font-size: 0.91rem;
+  color: var(--ink-mid);
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.pillar {
+  background: var(--stone);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 16px;
+}
+
+.pillar .ico { font-size: 1.4rem; margin-bottom: 7px; }
+.pillar h4  { font-weight: 600; font-size: 0.85rem; color: var(--forest); margin-bottom: 5px; }
+.pillar p   { font-size: 0.78rem; color: var(--ink-soft); line-height: 1.55; }
+
+.tailoring-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 26px;
+  margin-top: 14px;
+}
+
+.tailoring-block h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--forest);
+  font-weight: 700;
+  margin-bottom: 13px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tailoring-item {
+  padding: 9px 0;
+  font-size: 0.86rem;
+  color: var(--ink-mid);
+  border-bottom: 1px solid var(--stone-md);
+  line-height: 1.6;
+}
+
+.tailoring-item:last-child { border-bottom: none; }
+.tailoring-item strong { color: var(--forest); font-weight: 600; }
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  body { flex-direction: column; }
+  aside { width: 100%; min-width: unset; height: auto; position: static; }
+  nav { display: flex; flex-wrap: wrap; padding: 8px 14px 12px; }
+  .nav-section-label { display: none; }
+  .nav-item { padding: 7px 12px; border-radius: 5px; font-size: 0.81rem; }
+  .nav-item.active::before { display: none; }
+  main { padding: 26px 20px 60px; }
+  .two-col, .impact-two, .action-grid, .change-three, .pillar-grid { grid-template-columns: 1fr; }
+  .mentor-block { grid-template-columns: 1fr; }
+  .sch-card { grid-template-columns: 28px 1fr; }
+  .sch-right { margin-top: 6px; }
+}
+</style>
+</head>
+<body>
+
+<aside>
+  <div class="sidebar-header">
+    <div class="eyebrow">Scholarship Strategy</div>
+    <h2><em>Mikaela</em><br>Roadmap</h2>
+    <div class="sub">UConn · Class of 2028<br>Rising Junior</div>
+  </div>
+
+  <div class="sidebar-pills">
+    <span class="s-pill gold">4.0 GPA</span>
+    <span class="s-pill gold">Stamps Scholar</span>
+    <span class="s-pill gold">Phi Beta Kappa</span>
+    <span class="s-pill">Research ✓</span>
+  </div>
+
+  <nav>
+    <div class="nav-section-label">Overview</div>
+    <div class="nav-item active" onclick="showSection('profile', this)">
+      <span class="nav-icon">◈</span> Profile
+    </div>
+    <div class="nav-section-label">Scholarships</div>
+    <div class="nav-item" onclick="showSection('priorities', this)">
+      <span class="nav-icon">◉</span> Priorities & Rankings
+    </div>
+    <div class="nav-section-label">Analysis</div>
+    <div class="nav-item" onclick="showSection('research', this)">
+      <span class="nav-icon">◫</span> Research Impact
+    </div>
+    <div class="nav-item" onclick="showSection('actions', this)">
+      <span class="nav-icon">◷</span> Action Plan
+    </div>
+    <div class="nav-item" onclick="showSection('narrative', this)">
+      <span class="nav-icon">◎</span> Narrative
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    Updated April 2026<br>Reflects SHARE Summer 2026 acceptance
+  </div>
+</aside>
+
+<main>
+
+  <!-- ── PROFILE ── -->
+  <section id="profile" class="section active">
+    <div class="page-header">
+      <div class="eyebrow">Overview</div>
+      <h1>Academic Profile</h1>
+      <p>Mikaela's full background, strengths, and current standing entering junior year.</p>
+    </div>
+
+    <div class="research-resolved">
+      <div class="rr-tag">Research Gap — Resolved</div>
+      <h3>SHARE Apprenticeship · Dr. Michael Rubin</h3>
+      <p>Mikaela has accepted a SHARE Summer 2026 research apprenticeship with Dr. Michael Rubin (Political Science & Human Rights Institute). Dr. Rubin runs an active NSF-funded project on civil conflict and subnational governance. This was the single most critical gap in her scholarship profile. It is now closed.</p>
+      <div class="chips">
+        <span class="chip">NSF-Funded Research</span>
+        <span class="chip">Faculty Mentorship</span>
+        <span class="chip">Human Rights Institute</span>
+        <span class="chip">Conflict & Governance</span>
+        <span class="chip">Frontiers Poster Presentation Required</span>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-label">Academic Credentials</div>
+        <ul class="profile-list">
+          <li><span class="dot"></span><span><strong>GPA:</strong> 4.0 — sustained across dual STEM degrees</span></li>
+          <li><span class="dot"></span><span><strong>Degrees:</strong> Statistical Data Science + Applied Mathematical Sciences</span></li>
+          <li><span class="dot"></span><span><strong>Minor:</strong> Political Science</span></li>
+          <li><span class="dot"></span><span><strong>Honors:</strong> Phi Beta Kappa (early induction)</span></li>
+          <li><span class="dot"></span><span><strong>Scholarship:</strong> Stamps Scholar — full ride + enrichment</span></li>
+          <li><span class="dot"></span><span><strong>Year:</strong> Rising Junior, UConn Storrs</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-label">Activities & Service</div>
+        <ul class="profile-list">
+          <li><span class="dot"></span><span><strong>Mock Trial:</strong> Competitive team, leadership role</span></li>
+          <li><span class="dot"></span><span><strong>Emergency Housing Advocacy:</strong> Legislative engagement, documented public service record</span></li>
+          <li><span class="dot"></span><span><strong>Research:</strong> SHARE Apprenticeship, Dr. Michael Rubin (Summer 2026)</span></li>
+          <li><span class="dot"></span><span><strong>Frontiers Poster:</strong> Required presentation, Fall 2026 or Spring 2027</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <div class="card-label">Core Strengths</div>
+        <div class="tag-wrap">
+          <span class="t-green">Quantitative rigor</span>
+          <span class="t-green">Interdisciplinary thinking</span>
+          <span class="t-green">Public service record</span>
+          <span class="t-green">Leadership — Mock Trial</span>
+          <span class="t-green">4.0 at STEM difficulty</span>
+          <span class="t-green">Stamps prestige signal</span>
+          <span class="t-green">Human rights alignment</span>
+          <span class="t-green">NSF-affiliated research</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label">Profile Gaps — Current Status</div>
+        <div class="tag-wrap">
+          <span class="t-green">✓ Research experience — Resolved</span>
+          <span class="t-amber">⚠ Goldwater framing — Monitor</span>
+          <span class="t-amber">⚠ International experience — Not yet</span>
+          <span class="t-amber">⚠ Critical language — Not visible</span>
+        </div>
+        <p style="margin-top:11px; font-size:0.8rem; color:var(--ink-soft); line-height:1.5;">Remaining gaps are secondary. The research resolution is by far the most consequential change to the profile.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── PRIORITIES ── -->
+  <section id="priorities" class="section">
+    <div class="page-header">
+      <div class="eyebrow">Scholarship Plan</div>
+      <h1>Priorities & Rankings</h1>
+      <p>All scholarships ranked by fit, prestige, and strategic value — organized by application year.</p>
+    </div>
+
+    <div class="year-divider">
+      <span class="year-label">Junior Year Applications</span>
+      <div class="year-rule"></div>
+      <span class="year-count">5 scholarships</span>
+    </div>
+
+    <div class="sch-list">
+      <div class="sch-card">
+        <div class="sch-rank medal">🥇</div>
+        <div>
+          <div class="sch-name">Goldwater Scholarship</div>
+          <div class="sch-meta">Premier STEM undergraduate research scholarship · Deadline: Early November</div>
+          <div class="sch-why">Her Statistical Data Science and Applied Math degrees are a textbook fit. The SHARE apprenticeship with Dr. Rubin provides the required research experience — but her <em>quantitative contribution must be emphasized</em>. Frame as applied statistics, not political science. Winning Goldwater dramatically strengthens every senior-year application.</div>
+          <div class="sch-tags"><span class="sch-tag">STEM Research</span><span class="sch-tag">Math / Stats</span><span class="sch-tag">Undergrad Only</span><span class="sch-tag">Time-Sensitive</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-xh">Extremely High</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank medal">🥈</div>
+        <div>
+          <div class="sch-name">Truman Scholarship</div>
+          <div class="sch-meta">Public service leadership · Graduate school funding</div>
+          <div class="sch-why">Emergency Housing advocacy combined with Dr. Rubin's Human Rights Institute affiliation creates a deeply authentic public service record. Truman wants a specific policy commitment — the intersection of quantitative methods and housing or conflict policy is a compelling angle.</div>
+          <div class="sch-tags"><span class="sch-tag">Public Service</span><span class="sch-tag">Leadership</span><span class="sch-tag">Policy Focus</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-xh">Extremely High</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank">03</div>
+        <div>
+          <div class="sch-name">Voyager Scholarship</div>
+          <div class="sch-meta">Obama Foundation · College juniors in public service</div>
+          <div class="sch-why">Complements Truman with minimal additional effort. Builds the public service narrative and adds a meaningful credential heading into senior-year applications.</div>
+          <div class="sch-tags"><span class="sch-tag">Public Service</span><span class="sch-tag">Junior Year Only</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-hi">High</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank">04</div>
+        <div>
+          <div class="sch-name">Newman Civic Fellowship</div>
+          <div class="sch-meta">Campus Compact · Public problem-solvers · Early winter deadline</div>
+          <div class="sch-why">A recognition program rather than a large scholarship — but it validates her public service identity and adds another strong credential before senior-year applications open.</div>
+          <div class="sch-tags"><span class="sch-tag">Civic Leadership</span><span class="sch-tag">Recognition</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-md">Medium</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank">05</div>
+        <div>
+          <div class="sch-name">PPIA Fellowship</div>
+          <div class="sch-meta">Public Policy and International Affairs · Graduate school prep</div>
+          <div class="sch-why">Least necessary given the strength of the rest of her profile. Apply only if bandwidth allows after Goldwater and Truman are submitted.</div>
+          <div class="sch-tags"><span class="sch-tag">Policy</span><span class="sch-tag">Graduate Prep</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-lo">Low</span></div>
+      </div>
+    </div>
+
+    <div class="year-divider">
+      <span class="year-label">Senior Year Applications</span>
+      <div class="year-rule"></div>
+      <span class="year-count">6 scholarships</span>
+    </div>
+
+    <div class="sch-list">
+      <div class="sch-card">
+        <div class="sch-rank medal">🥇</div>
+        <div>
+          <div class="sch-name">Knight-Hennessy Scholarship</div>
+          <div class="sch-meta">Stanford · Fully funded graduate study · Any program</div>
+          <div class="sch-why">Top overall priority. KH explicitly seeks students who cross disciplinary boundaries and demonstrate leadership with purpose. Research with Dr. Rubin strengthens this significantly. The combination of STEM rigor and public service commitment is rare and highly valued here.</div>
+          <div class="sch-tags"><span class="sch-tag">Stanford</span><span class="sch-tag">Any Graduate Program</span><span class="sch-tag">Full Funding</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-xh">Extremely High</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank medal">🥈</div>
+        <div>
+          <div class="sch-name">Gates-Cambridge Scholarship</div>
+          <div class="sch-meta">University of Cambridge · Fully funded · PhD focus · No endorsement needed</div>
+          <div class="sch-why">Dr. Rubin's research aligns directly with Cambridge's quantitative political science and conflict studies programs. No campus endorsement required. Strong PhD-track fit for a student whose research places her at the intersection of data science and political violence.</div>
+          <div class="sch-tags"><span class="sch-tag">Cambridge</span><span class="sch-tag">PhD Track</span><span class="sch-tag">Full Funding</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-xh">Extremely High</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank medal">🥉</div>
+        <div>
+          <div class="sch-name">Rhodes Scholarship</div>
+          <div class="sch-meta">University of Oxford · Most prestigious graduate scholarship worldwide</div>
+          <div class="sch-why">Rewards academic excellence, leadership, and character. Oxford's politics and quantitative social science programs are a natural extension of her research direction. Should be treated as a full senior-year priority alongside KH and Gates.</div>
+          <div class="sch-tags"><span class="sch-tag">Oxford</span><span class="sch-tag">Any Program</span><span class="sch-tag">Most Prestigious</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-xh">Extremely High</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank">04</div>
+        <div>
+          <div class="sch-name">Marshall Scholarship</div>
+          <div class="sch-meta">United Kingdom · Flexible university choice · Master's or PhD</div>
+          <div class="sch-why">Strong fit with meaningful flexibility across UK institutions. Mock Trial is a particular differentiator — Marshall values analytical-under-pressure leadership. A strong backup if KH, Gates, or Rhodes don't come through, and worth treating as a co-equal application.</div>
+          <div class="sch-tags"><span class="sch-tag">UK — Flexible</span><span class="sch-tag">Master's or PhD</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-hi">High</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank">05</div>
+        <div>
+          <div class="sch-name">Churchill Scholarship</div>
+          <div class="sch-meta">Churchill College, Cambridge · STEM Master's only</div>
+          <div class="sch-why">A strong backup to Gates-Cambridge. More restrictive — STEM focus, Churchill College only, Master's only — but prestigious and realistic given her math and statistics background. Apply alongside Gates-Cambridge as a complementary option.</div>
+          <div class="sch-tags"><span class="sch-tag">Cambridge — Churchill</span><span class="sch-tag">STEM Only</span><span class="sch-tag">Master's Only</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-hi">High</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank">06</div>
+        <div>
+          <div class="sch-name">NSF Graduate Research Fellowship (GRFP)</div>
+          <div class="sch-meta">US graduate research funding · 3-year award · Apply senior year or grad year 1</div>
+          <div class="sch-why">The standard-bearer for US STEM graduate funding. Her quantitative background and NSF-affiliated research make her a natural candidate. Expected of serious STEM graduate applicants — she should plan to apply regardless of other scholarship outcomes.</div>
+          <div class="sch-tags"><span class="sch-tag">US Graduate</span><span class="sch-tag">STEM Research</span><span class="sch-tag">3-Year Award</span></div>
+        </div>
+        <div class="sch-right"><span class="priority p-hi">High</span></div>
+      </div>
+    </div>
+
+    <div class="year-divider">
+      <span class="year-label">Worth Considering</span>
+      <div class="year-rule"></div>
+      <span class="year-count">4 scholarships</span>
+    </div>
+
+    <div class="sch-list">
+      <div class="sch-card">
+        <div class="sch-rank">—</div>
+        <div>
+          <div class="sch-name">Fulbright Research Grant</div>
+          <div class="sch-meta">International research · Gap year option · Senior year application</div>
+          <div class="sch-why">A Research Fulbright could be a valuable structured year before graduate school, especially if Dr. Rubin's project generates a follow-on research question with international dimensions.</div>
+        </div>
+        <div class="sch-right"><span class="priority p-md">Medium</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank">—</div>
+        <div>
+          <div class="sch-name">Gaither Junior Fellows</div>
+          <div class="sch-meta">Carnegie Endowment for International Peace · DC policy · Post-graduation</div>
+          <div class="sch-why">Not graduate funding — a prestigious DC policy fellowship. Her political science and data skills are an excellent fit for Carnegie's research environment. Worth considering if she wants a policy year before graduate school.</div>
+        </div>
+        <div class="sch-right"><span class="priority p-md">Medium</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank">—</div>
+        <div>
+          <div class="sch-name">Schwarzman Scholars</div>
+          <div class="sch-meta">Tsinghua University, Beijing · Global Affairs MA · Post-graduation</div>
+          <div class="sch-why">Narrow focus on US-China relations. Only worth pursuing if she develops a genuine and specific interest in that area — otherwise the fit would feel forced to committee readers.</div>
+        </div>
+        <div class="sch-right"><span class="priority p-lo">Low</span></div>
+      </div>
+
+      <div class="sch-card">
+        <div class="sch-rank">—</div>
+        <div>
+          <div class="sch-name">DAAD RISE</div>
+          <div class="sch-meta">Summer research in Germany · STEM undergraduates</div>
+          <div class="sch-why">Was a contingency if no domestic research materialized. That gap is now filled by Dr. Rubin's SHARE apprenticeship. Only relevant if she specifically wants an international research experience to add to the profile.</div>
+        </div>
+        <div class="sch-right"><span class="priority p-lo">Low</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── RESEARCH IMPACT ── -->
+  <section id="research" class="section">
+    <div class="page-header">
+      <div class="eyebrow">Analysis</div>
+      <h1>Research Impact</h1>
+      <p>How the SHARE apprenticeship with Dr. Michael Rubin changes Mikaela's scholarship trajectory.</p>
+    </div>
+
+    <div class="mentor-block">
+      <div>
+        <div class="eyebrow">Faculty Mentor</div>
+        <h3>Dr. Michael Rubin</h3>
+        <div class="role">Assistant Professor · Political Science & Human Rights Institute · University of Connecticut</div>
+        <p>Dr. Rubin's research investigates the causes, conduct, and consequences of civil wars and political violence — with a particular focus on insurgent territorial control and the role civilian communities play in shaping belligerents' conduct. He is currently running the <strong style="color:rgba(255,255,255,0.9)">NSF-funded Subnational Nonstate Actor Governance (SNAG) project</strong>, a quantitative cross-national dataset on governance in conflict zones. His work has been published in the <em>American Political Science Review</em>, <em>International Security</em>, and the <em>Journal of Conflict Resolution</em>.</p>
+      </div>
+      <div class="mentor-stats">
+        <div class="mentor-stat">
+          <div class="big">NSF</div>
+          <div class="sm">Funded<br>Project</div>
+        </div>
+        <div class="mentor-stat">
+          <div class="big">APSR</div>
+          <div class="sm">Top Journal<br>Publication</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="impact-two">
+      <div class="impact-card">
+        <h4>📈 Positive Impact — By Scholarship</h4>
+        <div class="impact-item"><span class="impact-up">↑</span><span><strong>Truman:</strong> Human Rights Institute affiliation + conflict/governance research is a direct hit on Truman's public service mission.</span></div>
+        <div class="impact-item"><span class="impact-up">↑</span><span><strong>Knight-Hennessy:</strong> A quantitative social scientist engaged in real faculty research is exactly the interdisciplinary identity KH seeks.</span></div>
+        <div class="impact-item"><span class="impact-up">↑</span><span><strong>Gates-Cambridge:</strong> Dr. Rubin's research directly parallels Cambridge's quantitative political science and conflict studies programs.</span></div>
+        <div class="impact-item"><span class="impact-up">↑</span><span><strong>Rhodes:</strong> Genuine faculty mentorship and an NSF-affiliated project signal the intellectual seriousness Oxford prizes.</span></div>
+        <div class="impact-item"><span class="impact-up">↑</span><span><strong>Marshall:</strong> Strengthens the UK application narrative. Conflict studies maps well to UK international relations programs.</span></div>
+        <div class="impact-item"><span class="impact-up">↑</span><span><strong>NSF GRFP:</strong> Mikaela has NSF-affiliated research experience before she even applies — a meaningful signal to fellowship reviewers.</span></div>
+        <div class="impact-item"><span class="impact-up">↑</span><span><strong>Frontiers Poster:</strong> SHARE requires a research presentation — a conference credential on the record before senior applications open.</span></div>
+      </div>
+
+      <div class="impact-card">
+        <h4>⚠️ Goldwater — Careful Framing Required</h4>
+        <div class="impact-item"><span class="impact-warn">!</span><span>The Goldwater is explicitly for <strong>natural sciences, mathematics, and engineering</strong>. Political science research is borderline for eligibility.</span></div>
+        <div class="impact-item"><span class="impact-warn">!</span><span>The critical question: what is Mikaela's exact role? Statistical modeling or dataset building = strong case. Literature review or qualitative work = weak case.</span></div>
+        <div class="impact-item"><span class="impact-up">↑</span><span>The SNAG project is quantitative by design — cross-national governance data requires statistical tools in her math and stats skillset.</span></div>
+        <div class="impact-item"><span class="impact-up">↑</span><span>Frame the contribution as <em>applied statistics and computational methods in political science</em> — not "political science research."</span></div>
+        <div class="impact-item"><span class="impact-warn">!</span><span><strong>Action required:</strong> Clarify with Dr. Rubin the specific nature of her summer tasks before finalizing the Goldwater application framing.</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-label">What Changes Most With This Research Placement</div>
+      <div class="change-three">
+        <div class="change-item">
+          <div class="ico">🔬</div>
+          <h5>Research Gap — Closed</h5>
+          <p>Every committee now has a meaningful answer to "what research have you done?" — backed by a real mentor, real project, and NSF funding behind it.</p>
+        </div>
+        <div class="change-item">
+          <div class="ico">🧭</div>
+          <h5>Narrative — Cohesive</h5>
+          <p>Math + stats + political science is no longer eclectic. She uses quantitative tools to study political violence and governance — that is a clear, powerful identity.</p>
+        </div>
+        <div class="change-item">
+          <div class="ico">✉️</div>
+          <h5>Letters — High Value</h5>
+          <p>A recommendation from an NSF-funded PI who directly supervised her work carries significant weight with every committee on the list.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── ACTION PLAN ── -->
+  <section id="actions" class="section">
+    <div class="page-header">
+      <div class="eyebrow">Planning</div>
+      <h1>Action Plan</h1>
+      <p>Concrete next steps organized by urgency across the summer and fall semester.</p>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>Goldwater is time-sensitive.</strong> The application deadline is early November of junior year. Everything this summer feeds directly into that application. The specifics of Mikaela's research contribution must be clear before August so the essay can be drafted while the work is fresh.
+    </div>
+
+    <div class="action-grid">
+      <div>
+        <div class="action-col-title">This Summer</div>
+        <div class="action-item">
+          <div class="action-num">1</div>
+          <div class="action-text">
+            <strong>Clarify your exact role on the SNAG project <span class="urgency u-now">Now</span></strong>
+            <span>Ask Dr. Rubin specifically: will your work involve statistical analysis, dataset coding, or computational methods? The answer determines the Goldwater framing and eligibility.</span>
+          </div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">2</div>
+          <div class="action-text">
+            <strong>Read Dr. Rubin's key publications <span class="urgency u-now">Now</span></strong>
+            <span>Especially the SNAG project papers. You need to speak fluently about the research questions, methodology, and where your contribution fits. Scholarship essays require this depth.</span>
+          </div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">3</div>
+          <div class="action-text">
+            <strong>Keep a research journal throughout <span class="urgency u-now">Ongoing</span></strong>
+            <span>Document what you're learning, questions you're investigating, and findings as they develop. This becomes the raw content of your Goldwater research essay.</span>
+          </div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">4</div>
+          <div class="action-text">
+            <strong>Draft the Goldwater research essay <span class="urgency u-aug">August</span></strong>
+            <span>Write the first draft while the summer work is fresh. Deadline is early November — do not wait until fall semester begins.</span>
+          </div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">5</div>
+          <div class="action-text">
+            <strong>Begin Truman personal statement thinking <span class="urgency u-aug">August</span></strong>
+            <span>Truman requires a specific policy problem and a realistic plan. Emergency housing + quantitative governance research is a compelling angle to develop early.</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="action-col-title">Fall Semester — Junior Year</div>
+        <div class="action-item">
+          <div class="action-num">1</div>
+          <div class="action-text">
+            <strong>Contact UConn National Scholarships office <span class="urgency u-fall">September</span></strong>
+            <span>Goldwater requires a campus nomination. Connect early in September to understand the internal process and deadlines before the November submission.</span>
+          </div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">2</div>
+          <div class="action-text">
+            <strong>Submit Goldwater application <span class="urgency u-fall">Nov deadline</span></strong>
+            <span>Most time-sensitive major scholarship on the list. The essay, institutional reference, and research narrative all need to be strong and well-coordinated.</span>
+          </div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">3</div>
+          <div class="action-text">
+            <strong>Present at Frontiers in Undergraduate Research <span class="urgency u-fall">October</span></strong>
+            <span>Required as part of the SHARE apprenticeship. Take it seriously — your first public research presentation and a credential that appears on every subsequent application.</span>
+          </div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">4</div>
+          <div class="action-text">
+            <strong>Secure Dr. Rubin's letter of recommendation commitment <span class="urgency u-fall">Fall</span></strong>
+            <span>He'll need lead time. A letter from an NSF PI who directly supervised your work carries significant weight across all of the major applications.</span>
+          </div>
+        </div>
+        <div class="action-item">
+          <div class="action-num">5</div>
+          <div class="action-text">
+            <strong>Submit Truman + Voyager applications <span class="urgency u-fall">Spring deadline</span></strong>
+            <span>Truman's campus deadline is typically early February. Begin the personal statement and policy proposal in the fall — don't start from scratch in January.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="callout callout-info">
+        <strong>Senior year — KH, Gates, Rhodes, Marshall:</strong> These all open in late summer or early fall of senior year. A Goldwater win dramatically elevates all of them. The research experience, Frontiers poster, and Dr. Rubin's letter form the foundation of every senior-year application. The work done this summer compounds directly.
+      </div>
+    </div>
+  </section>
+
+  <!-- ── NARRATIVE ── -->
+  <section id="narrative" class="section">
+    <div class="page-header">
+      <div class="eyebrow">Strategy</div>
+      <h1>The Narrative</h1>
+      <p>How to frame Mikaela's background into one coherent, compelling identity across all applications.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:14px;">
+      <div class="card-label">The Core Identity</div>
+      <p class="narrative-body">Mikaela's combination — Statistical Data Science, Applied Mathematics, and Political Science — could read as scattered without the right framing. The SHARE research placement with Dr. Rubin has resolved that. The throughline is now clear: <strong>she is a quantitative social scientist who uses mathematical and statistical methods to understand political systems, governance, and human rights.</strong></p>
+      <p class="narrative-body">This is not a common profile. Most political science applicants are qualitative. Most STEM applicants are not engaged in public service. Mikaela is both — and the combination is rare for the specific scholarships she is pursuing.</p>
+      <p class="narrative-body">The Emergency Housing advocacy grounds this in real community work. Mock Trial demonstrates persuasion and analytical rigor under pressure. The Stamps Scholar signal provides external validation. Dr. Rubin's NSF-funded research adds academic credibility. Phi Beta Kappa and a 4.0 confirm she has done all of this without sacrificing academic excellence.</p>
+    </div>
+
+    <div class="pillar-grid">
+      <div class="pillar"><div class="ico">📐</div><h4>Quantitative Rigor</h4><p>Math and Stats degrees applied to real governance and conflict problems — a purposeful methodology, not an abstract toolkit.</p></div>
+      <div class="pillar"><div class="ico">🕊️</div><h4>Human Rights & Justice</h4><p>Dr. Rubin's Human Rights Institute work combined with Emergency Housing advocacy is an authentic, verifiable commitment.</p></div>
+      <div class="pillar"><div class="ico">🌍</div><h4>Political Systems & Conflict</h4><p>Research on civil war governance and nonstate actors — a serious intellectual orientation, not just a course list.</p></div>
+      <div class="pillar"><div class="ico">⚖️</div><h4>Leadership & Persuasion</h4><p>Mock Trial — analytical thinking under pressure. Legislative advocacy — engaging with power structures, not just studying them.</p></div>
+      <div class="pillar"><div class="ico">🏛️</div><h4>Institutional Excellence</h4><p>Stamps Scholar, Phi Beta Kappa, 4.0 across dual STEM degrees. Committee shorthand for: she can handle the program.</p></div>
+      <div class="pillar"><div class="ico">🔭</div><h4>Research Trajectory</h4><p>SHARE apprenticeship + Frontiers poster + NSF project = the beginning of a genuine research career. Scholarships fund futures.</p></div>
+    </div>
+
+    <div class="tailoring-block">
+      <h4>Tailoring the Story by Scholarship</h4>
+      <div class="tailoring-item"><strong>Knight-Hennessy —</strong> Lead with interdisciplinarity. KH explicitly seeks students who cross between fields. "I use statistical and mathematical methods to study political violence and governance" is the ideal KH candidate articulation. Emphasize future leadership and public impact.</div>
+      <div class="tailoring-item"><strong>Gates-Cambridge & Rhodes —</strong> Lean into intellectual depth. Dr. Rubin's research raises hard questions about how civilian communities shape the conduct of war — questions Cambridge and Oxford political science programs are designed to answer at the doctoral level. Articulate a specific research question you want to pursue there.</div>
+      <div class="tailoring-item"><strong>Truman —</strong> Center public service. Emergency housing is the anchor. The research provides the analytical tools. The policy proposal must be concrete: how specifically would you use what you're learning to change a real outcome?</div>
+      <div class="tailoring-item"><strong>Goldwater —</strong> Frame everything as a scientist. You are a mathematician and statistician whose current research involves quantitative analysis of conflict governance data. The political science context is background — the methods are the story.</div>
+      <div class="tailoring-item"><strong>Marshall —</strong> Highlight the combination of academic rigor and character. Mock Trial is a differentiator for Marshall specifically. Speak directly to Oxford, Cambridge, LSE, or other programs with precision rather than vague aspiration.</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+function showSection(id, el) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+</script>
+</body>
+</html>
